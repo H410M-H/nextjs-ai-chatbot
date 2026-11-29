@@ -1,61 +1,36 @@
-<a href="https://chat.vercel.ai/">
-  <img alt="Next.js 14 and App Router-ready AI chatbot." src="app/(chat)/opengraph-image.png">
-  <h1 align="center">Next.js AI Chatbot</h1>
-</a>
+# Next.js AI Chatbot
 
-<p align="center">
-  An Open-Source AI Chatbot Template Built With Next.js and the AI SDK by Vercel.
-</p>
+[![CI](https://github.com/H410M-H/nextjs-ai-chatbot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/H410M-H/nextjs-ai-chatbot/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/H410M-H/nextjs-ai-chatbot?include_prereleases&style=flat-square)](https://github.com/H410M-H/nextjs-ai-chatbot/releases) [![Discussions](https://img.shields.io/github/discussions/H410M-H/nextjs-ai-chatbot?style=flat-square)](https://github.com/H410M-H/nextjs-ai-chatbot/discussions) [![License](https://img.shields.io/badge/license-Apache-2.0-blue.svg?style=flat-square)](LICENSE)
 
-<p align="center">
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#model-providers"><strong>Model Providers</strong></a> ·
-  <a href="#deploy-your-own"><strong>Deploy Your Own</strong></a> ·
-  <a href="#running-locally"><strong>Running locally</strong></a>
-</p>
-<br/>
+A full-stack, streaming AI chatbot and interactive artifact workspace built with **Next.js App Router**, **Vercel AI SDK**, **OpenAI**, **CodeMirror**, **Drizzle ORM**, **Vercel Postgres**, and **Vercel Blob**.
 
-## Features
+## 📸 Preview
 
-- [Next.js](https://nextjs.org) App Router
-  - Advanced routing for seamless navigation and performance
-  - React Server Components (RSCs) and Server Actions for server-side rendering and increased performance
-- [AI SDK](https://sdk.vercel.ai/docs)
-  - Unified API for generating text, structured objects, and tool calls with LLMs
-  - Hooks for building dynamic chat and generative user interfaces
-  - Supports OpenAI (default), Anthropic, Cohere, and other model providers
-- [shadcn/ui](https://ui.shadcn.com)
-  - Styling with [Tailwind CSS](https://tailwindcss.com)
-  - Component primitives from [Radix UI](https://radix-ui.com) for accessibility and flexibility
-- Data Persistence
-  - [Vercel Postgres powered by Neon](https://vercel.com/storage/postgres) for saving chat history and user data
-  - [Vercel Blob](https://vercel.com/storage/blob) for efficient file storage
-- [NextAuth.js](https://github.com/nextauthjs/next-auth)
-  - Simple and secure authentication
+![Next.js AI Chatbot](app/(chat)/opengraph-image.png)
 
-## Model Providers
+## ✨ Key Features
 
-This template ships with OpenAI `gpt-4o` as the default. However, with the [AI SDK](https://sdk.vercel.ai/docs), you can switch LLM providers to [OpenAI](https://openai.com), [Anthropic](https://anthropic.com), [Cohere](https://cohere.com/), and [many more](https://sdk.vercel.ai/providers/ai-sdk-providers) with just a few lines of code.
+- **Streaming LLM Responses**: Real-time chat streaming via `ai` and `@ai-sdk/openai`.
+- **Interactive Code Canvas**: In-chat code editing and preview powered by `@codemirror/*` (`lang-javascript`, `lang-python`, `theme-one-dark`).
+- **Persistent Chat History & Files**: Postgres chat threads managed with **Drizzle ORM** (`drizzle.config.ts`) and multimodal uploads stored in **Vercel Blob**.
+- **Accessible UI**: Radix UI primitives, Tailwind CSS, and `@vercel/analytics`.
 
-## Deploy Your Own
+## 🛠️ Tech Stack
 
-You can deploy your own version of the Next.js AI Chatbot to Vercel with one click:
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js App Router, React, TypeScript |
+| AI Runtime | Vercel AI SDK (`ai`), `@ai-sdk/openai` |
+| Database & Storage | Drizzle ORM, Vercel Postgres, Vercel Blob |
+| Code Editor & UI | CodeMirror 6, Radix UI, Tailwind CSS, Biome |
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fai-chatbot&env=AUTH_SECRET,OPENAI_API_KEY&envDescription=Learn%20more%20about%20how%20to%20get%20the%20API%20Keys%20for%20the%20application&envLink=https%3A%2F%2Fgithub.com%2Fvercel%2Fai-chatbot%2Fblob%2Fmain%2F.env.example&demo-title=AI%20Chatbot&demo-description=An%20Open-Source%20AI%20Chatbot%20Template%20Built%20With%20Next.js%20and%20the%20AI%20SDK%20by%20Vercel.&demo-url=https%3A%2F%2Fchat.vercel.ai&stores=[{%22type%22:%22postgres%22},{%22type%22:%22blob%22}])
-
-## Running locally
-
-You will need to use the environment variables [defined in `.env.example`](.env.example) to run Next.js AI Chatbot. It's recommended you use [Vercel Environment Variables](https://vercel.com/docs/projects/environment-variables) for this, but a `.env` file is all that is necessary.
-
-> Note: You should not commit your `.env` file or it will expose secrets that will allow others to control access to your various OpenAI and authentication provider accounts.
-
-1. Install Vercel CLI: `npm i -g vercel`
-2. Link local instance with Vercel and GitHub accounts (creates `.vercel` directory): `vercel link`
-3. Download your environment variables: `vercel env pull`
+## 🚀 Getting Started
 
 ```bash
+git clone https://github.com/H410M-H/nextjs-ai-chatbot.git
+cd nextjs-ai-chatbot
 pnpm install
+cp .env.example .env.local   # OPENAI_API_KEY, AUTH_SECRET, POSTGRES_URL, BLOB_READ_WRITE_TOKEN
+pnpm db:push
 pnpm dev
 ```
-
-Your app template should now be running on [localhost:3000](http://localhost:3000/).
